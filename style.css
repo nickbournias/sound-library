@@ -1,0 +1,389 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap");
+
+:root {
+    --background: rgb(27, 27, 27);
+    --text: #cbcbcb;
+    --muted: #aaa69d;
+    --light: #cbcbcb;
+
+    --surface: #232323;
+    --control: #292929;
+    --accent: #353432;
+    --border: rgba(255, 255, 255, 0.08);
+
+    --content-width: 960px;
+    --page-padding: 24px;
+}
+
+/* Global styles */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+    color-scheme: dark;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+
+    background: var(--background);
+    color: var(--text);
+
+    font-family: "Manrope", sans-serif;
+    font-weight: 400;
+    line-height: 1.55;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    color: var(--text);
+    background: var(--control);
+    border: none;
+    transition: background 0.2s ease;
+}
+
+button:hover {
+    background: var(--accent);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--muted);
+    outline-offset: 4px;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--content-width);
+    margin-inline: auto;
+    padding: 40px var(--page-padding) 180px;
+}
+
+/* Navigation */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+nav a:hover {
+    color: var(--text);
+}
+
+/* Hero */
+
+.hero {
+    padding: 20px 0 40px;
+}
+
+.eyebrow {
+    color: var(--muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    margin: 18px 0;
+    font-size: clamp(2.5rem, 6vw, 3.5rem);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+}
+
+.hero p {
+    max-width: 680px;
+    margin: 1.5rem 0 0;
+    color: var(--muted);
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    line-height: 1.6;
+}
+
+/* Library filters */
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.filter {
+    padding: 9px 18px;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    background: var(--surface);
+}
+
+.filter.active {
+    background: var(--accent);
+    color: var(--text);
+}
+
+/* Track list */
+
+.track {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.track-play {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    font-size: 0.9rem;
+}
+
+.track-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.track-title {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.track-category,
+.track-duration {
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.track-duration {
+    min-width: 42px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Waveforms */
+
+.waveform {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    width: 180px;
+    height: 40px;
+}
+
+.waveform span {
+    width: 2px;
+    background: var(--muted);
+    border-radius: 2px;
+    opacity: 0.45;
+    transition: opacity 0.3s ease;
+}
+
+.track:hover .waveform span {
+    opacity: 0.75;
+}
+
+.track.playing .waveform span {
+    background: var(--light);
+    opacity: 0.9;
+}
+
+.track.playing .track-title {
+    color: #e5e5e5;
+}
+
+.track.playing .track-play {
+    background: var(--accent);
+}
+
+/* About */
+
+#about {
+    max-width: 580px;
+    padding-top: 80px;
+}
+
+#about p {
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.65;
+}
+
+/* Footer */
+
+footer {
+    margin-top: 60px;
+    color: var(--muted);
+    font-size: 0.75rem;
+}
+
+footer a:hover {
+    color: var(--text);
+}
+
+/* Persistent audio player */
+
+.player {
+    position: fixed;
+    z-index: 100;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: calc(100% - 48px);
+    max-width: 860px;
+
+    padding: 20px 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+.player[hidden] {
+    display: none;
+}
+
+.player-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.player-info .eyebrow {
+    font-size: 0.65rem;
+}
+
+#current-track {
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.player-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.player-controls button {
+    background: transparent;
+    font-size: 1.2rem;
+}
+
+.player-controls button:hover {
+    color: #ffffff;
+}
+
+input[type="range"] {
+    accent-color: var(--muted);
+    cursor: pointer;
+    height: 4px;
+}
+
+#progress {
+    flex: 1;
+    min-width: 0;
+}
+
+#volume {
+    width: 70px;
+}
+
+#loop.active {
+    color: var(--light);
+    background: var(--accent);
+    border-radius: 5px;
+}
+
+/* Responsive layout */
+
+@media (min-width: 768px) {
+    :root {
+        --page-padding: 50px;
+    }
+}
+
+@media (max-width: 767px) {
+    .container {
+        padding-top: 24px;
+    }
+
+    @media (max-width: 767px) {
+    .hero {
+        padding: 16px 0 32px;
+    }
+}
+
+    .track {
+        gap: 12px;
+        padding: 20px 0;
+    }
+
+    .waveform {
+        width: 70px;
+        overflow: hidden;
+    }
+
+    .player {
+        bottom: 12px;
+        width: calc(100% - 24px);
+        padding: 16px;
+    }
+
+    #volume {
+        display: none;
+    }
+}
